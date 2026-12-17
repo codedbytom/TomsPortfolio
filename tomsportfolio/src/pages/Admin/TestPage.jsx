@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { Box, Button, Card, Group, Stack, Text, Title } from '@mantine/core';
 
 const TestPage = () => {
     const [results, setResults] = useState({
@@ -90,52 +91,37 @@ const TestPage = () => {
     };
 
     return (
-        <div className="p-8">
-            <h1 className="text-2xl font-bold mb-6">System Test Page</h1>
-            <h3>Testing Deploy</h3>
-            <div className="mb-6">
-                <button 
-                    onClick={runAllTests}
-                    className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mr-4"
-                >
-                    Run All Tests
-                </button>
-                <button 
-                    onClick={testApiConnection}
-                    className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 mr-4"
-                >
-                    Test API Connection
-                </button>
-                <button 
-                    onClick={testDatabaseConnection}
-                    className="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 mr-4"
-                >
-                    Test Database Connection
-                </button>
-                <button 
-                    onClick={testSampleData}
-                    className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600"
-                >
-                    Test Sample Data
-                </button>
-            </div>
+        <Stack p="xl" gap="lg" align="flex-start">
+            <Title order={1} size="h2">System Test Page</Title>
+            <Title order={3} size="h5">Testing Deploy</Title>
 
-            <div className="space-y-4">
+            <Group>
+                <Button onClick={runAllTests}>Run All Tests</Button>
+                <Button color="green" onClick={testApiConnection}>Test API Connection</Button>
+                <Button color="grape" onClick={testDatabaseConnection}>Test Database Connection</Button>
+                <Button color="yellow" onClick={testSampleData}>Test Sample Data</Button>
+            </Group>
+
+            <Stack gap="md" w="100%">
                 {Object.entries(results).map(([key, value]) => (
-                    <div key={key} className="border p-4 rounded">
-                        <h2 className="font-bold capitalize mb-2">{key.replace(/([A-Z])/g, ' $1').trim()}</h2>
-                        <div className={`p-2 rounded ${
-                            value.status === 'success' ? 'bg-green-100' :
-                            value.status === 'error' ? 'bg-red-100' :
-                            'bg-gray-100'
-                        }`}>
-                            <p className="font-semibold">Status: {value.status}</p>
-                            <p className="mt-2">{value.message}</p>
-                        </div>
-                    </div>
+                    <Card key={key} withBorder radius="md" p="md">
+                        <Text fw={700} tt="capitalize" mb="xs">{key.replace(/([A-Z])/g, ' $1').trim()}</Text>
+                        <Box
+                            p="xs"
+                            style={{ borderRadius: 'var(--mantine-radius-sm)' }}
+                            bg={
+                                value.status === 'success' ? 'green.1' :
+                                value.status === 'error' ? 'red.1' :
+                                'gray.1'
+                            }
+                        >
+                            <Text c="dark" fw={600}>Status: {value.status}</Text>
+                            <Text c="dark" mt="xs">{value.message}</Text>
+                        </Box>
+                    </Card>
                 ))}
-            </div>
-        </div>
+            </Stack>
+        </Stack>
     );
 };
 

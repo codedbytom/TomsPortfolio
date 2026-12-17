@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import { Button, Group, Stack, Text, TextInput, Title } from '@mantine/core';
 
 const Playground: React.FC = () => {
     const [value, setValue] = useState<string>("");
@@ -22,31 +23,22 @@ const Playground: React.FC = () => {
         alert("This is a third button");
     };
     return (
-        <div className="p-6">
-          <h1 className="text-xl font-bold mb-4">🧪 TypeScript Playground</h1>
-          <input
-            type="text"
-            value={value}
-            onChange={handleChange}
-            className="border border-gray-300 p-2 rounded"
-          />
-          <p className="mt-2 text-gray-600">Typed value: {value}</p>
-          <p>
-            <button type="submit" className="bg-blue-500 text-white p-2 rounded" onClick={handleSubmit}>
+        <Stack p="lg" gap="md" align="flex-start">
+          <Title order={1} size="h3">🧪 TypeScript Playground</Title>
+          <TextInput value={value} onChange={handleChange} />
+          <Text c="dimmed">Typed value: {value}</Text>
+          <Group>
+            <Button type="submit" onClick={handleSubmit}>
                 Submit
-            </button>
-          </p>
-          <p>
-          <button className="bg-blue-500 text-white p-2 rounded" onClick={secondButtonClick}>
-            Second Button
-          </button>
-          </p>
-          <p>
-          <button className="bg-blue-500 text-white p-2 rounded" onClick={thirdButtonClick}>
-            Third Button
-          </button>
-          </p>
-        </div>
+            </Button>
+            <Button onClick={secondButtonClick}>
+              Second Button
+            </Button>
+            <Button onClick={thirdButtonClick}>
+              Third Button
+            </Button>
+          </Group>
+        </Stack>
       );
     };
     export default Playground;
